@@ -13,6 +13,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
+@Table(name="usuario")
 @Entity
 public class Usuario {
 	@Id
