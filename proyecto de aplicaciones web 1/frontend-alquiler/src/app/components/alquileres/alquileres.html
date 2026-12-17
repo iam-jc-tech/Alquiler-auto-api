@@ -1,0 +1,73 @@
+<section class="card">
+  <h2>{{ editando ? 'Editar Alquiler' : 'Nuevo Alquiler' }}</h2>
+
+  @if (mensaje()) {
+    <p class="alerta">{{ mensaje() }}</p>
+  }
+
+  <form [formGroup]="alquilerForm" (ngSubmit)="guardar()" class="formulario">
+    <label>
+      Auto
+      <select formControlName="autoId">
+        <option value="" disabled>-- Selecciona un auto --</option>
+        @for (a of autos(); track a.id) {
+          <option [value]="a.id">{{ a.marca }} {{ a.modelo }} ({{ a.placa }})</option>
+        }
+      </select>
+    </label>
+    <label>Cliente <input type="text" placeholder="Nombre del cliente" formControlName="clienteNombre"></label>
+    <label>Fecha inicio <input type="datetime-local" formControlName="fechaInicio"></label>
+    <label>Fecha fin <input type="datetime-local" formControlName="fechaFin"></label>
+
+    <div class="acciones-form">
+      <button type="submit" class="btn btn-primario" [disabled]="alquilerForm.invalid">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      @if (editando) {
+        <button type="button" class="btn btn-secundario" (click)="resetForm()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Lista de Alquileres <span class="contador">{{ alquileres().length }}</span></h2>
+
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Auto</th>
+          <th>Placa</th>
+          <th>Cliente</th>
+          <th>Fecha inicio</th>
+          <th>Fecha fin</th>
+          <th>Días</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (al of alquileres(); track al.id) {
+          <tr>
+            <td>{{ al.id }}</td>
+            <td><strong>{{ al.auto?.marca }}</strong> {{ al.auto?.modelo }}</td>
+            <td>{{ al.auto?.placa }}</td>
+            <td>{{ al.clienteNombre }}</td>
+            <td>{{ al.fechaInicio | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ al.fechaFin | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td><span class="badge badge-naranja">{{ dias(al) }} días</span></td>
+            <td>
+              <div class="acciones">
+                <button class="btn btn-editar" (click)="editar(al)">Editar</button>
+                <button class="btn btn-eliminar" (click)="eliminar(al.id!)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="8" class="vacio">No hay alquileres registrados</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

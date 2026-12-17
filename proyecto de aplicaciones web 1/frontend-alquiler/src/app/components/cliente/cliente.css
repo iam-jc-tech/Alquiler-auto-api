@@ -1,0 +1,41 @@
+.bienvenida-cliente {
+  background: linear-gradient(135deg, #065f46, #10b981);
+  color: white;
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 24px;
+}
+.bienvenida-cliente h2 { margin: 0 0 6px; }
+.bienvenida-cliente p { margin: 0; }
+
+.exito {
+  background: #f0fdf4;
+  border-left: 4px solid #16a34a;
+  color: #166534;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+.auto {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.auto:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 23, 42, .1); }
+.auto.elegido { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .2); }
+.auto-icono { font-size: 40px; }
+.auto h3 { margin: 0; font-size: 17px; color: #0f172a; }
+.auto p { margin: 0; }
+.auto-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.auto .btn { margin-top: auto; }

@@ -1,0 +1,82 @@
+<section class="bienvenida-cliente">
+  <h2>Hola, {{ usuario().nombre }} 👋</h2>
+  <p>Elige un auto disponible y alquílalo en segundos.</p>
+</section>
+
+@if (exito()) {
+  <p class="exito">{{ exito() }}</p>
+}
+
+@if (autoElegido(); as auto) {
+  <!-- Formulario para alquilar el auto elegido -->
+  <section class="card">
+    <h2>Alquilar {{ auto.marca }} {{ auto.modelo }}</h2>
+
+    @if (mensaje()) {
+      <p class="alerta">{{ mensaje() }}</p>
+    }
+
+    <p class="texto-chico">Placa {{ auto.placa }} · {{ auto.color }} · {{ auto.capacidad }} pasajeros · {{ auto.cajaCambios }}</p>
+
+    <form [formGroup]="alquilerForm" (ngSubmit)="alquilar()" class="formulario">
+      <label>Cliente <input type="text" [value]="nombreCliente()" disabled></label>
+      <label>Fecha inicio <input type="datetime-local" formControlName="fechaInicio"></label>
+      <label>Fecha fin <input type="datetime-local" formControlName="fechaFin"></label>
+      <div class="acciones-form">
+        <button type="submit" class="btn btn-primario" [disabled]="alquilerForm.invalid">Confirmar alquiler</button>
+        <button type="button" class="btn btn-secundario" (click)="cancelar()">Cancelar</button>
+      </div>
+    </form>
+  </section>
+} @else {
+  @if (mensaje()) {
+    <p class="alerta">{{ mensaje() }}</p>
+  }
+}
+
+<section class="card">
+  <h2>Autos disponibles <span class="contador">{{ autos().length }}</span></h2>
+
+  <div class="catalogo">
+    @for (a of autos(); track a.id) {
+      <article class="auto" [class.elegido]="autoElegido()?.id === a.id">
+        <div class="auto-icono">🚗</div>
+        <h3>{{ a.marca }} {{ a.modelo }}</h3>
+        <p class="texto-chico">{{ a.color }} · {{ a.capacidad }} pasajeros</p>
+        <div class="auto-badges">
+          <span class="badge badge-azul">{{ a.cajaCambios }}</span>
+          <span class="badge" [class.badge-naranja]="a.usaGasolina" [class.badge-verde]="!a.usaGasolina">
+            {{ a.usaGasolina ? 'Gasolina' : 'Diésel / Eléctrico' }}
+          </span>
+        </div>
+        <button class="btn btn-primario" (click)="elegir(a)">Alquilar</button>
+      </article>
+    } @empty {
+      <p class="vacio">No hay autos disponibles en este momento.</p>
+    }
+  </div>
+</section>
+
+<section class="card">
+  <h2>Mis alquileres <span class="contador">{{ misAlquileres().length }}</span></h2>
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead>
+        <tr><th>#</th><th>Auto</th><th>Placa</th><th>Desde</th><th>Hasta</th></tr>
+      </thead>
+      <tbody>
+        @for (al of misAlquileres(); track al.id) {
+          <tr>
+            <td>{{ al.id }}</td>
+            <td>{{ al.auto?.marca }} {{ al.auto?.modelo }}</td>
+            <td>{{ al.auto?.placa }}</td>
+            <td>{{ al.fechaInicio | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ al.fechaFin | date: 'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="vacio">Todavía no tienes alquileres.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

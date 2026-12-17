@@ -1,0 +1,120 @@
+-- CREACIÓN DE LA BASE DE DATOS
+CREATE DATABASE IF NOT EXISTS alquiler_autos2026;
+USE alquiler_autos2026;
+
+-- 1. TABLA ROLES
+CREATE TABLE roles (
+    id_rol BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre_rol VARCHAR(255) UNIQUE,
+    descripcion VARCHAR(255)
+);
+
+-- 2. TABLA AUTOS
+CREATE TABLE autos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    marca VARCHAR(255) NOT NULL,
+    modelo VARCHAR(255) NOT NULL,
+    color VARCHAR(255) NOT NULL,
+    usa_gasolina BOOLEAN NOT NULL,
+    capacidad INT NOT NULL,
+    disponibilidad BOOLEAN NOT NULL,
+    caja_cambios VARCHAR(255) NOT NULL,
+    placa VARCHAR(255) NOT NULL UNIQUE,
+    imagen VARCHAR(255) NOT NULL
+);
+
+-- 3. TABLA USUARIO
+CREATE TABLE usuario (
+    id_usuario BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombres VARCHAR(255),
+    apellido VARCHAR(255),
+    email VARCHAR(255),
+    password VARCHAR(255),
+    fecha_registro DATETIME,
+    id_rol BIGINT NOT NULL,
+
+    FOREIGN KEY (id_rol)
+        REFERENCES roles(id_rol)
+);
+
+-- 4. TABLA ALQUILERES
+CREATE TABLE alquileres (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    auto_id BIGINT NOT NULL,
+    cliente_nombre VARCHAR(255) NOT NULL,
+    fecha_inicio DATETIME NOT NULL,
+    fecha_fin DATETIME NOT NULL,
+
+    FOREIGN KEY (auto_id)
+        REFERENCES autos(id)
+);
+
+SHOW TABLES;
+
+INSERT INTO roles (nombre_rol, descripcion) VALUES
+('ADMINISTRADOR', 'Control total del sistema'),
+('EMPLEADO', 'Gestiona los alquileres de vehículos'),
+('CLIENTE', 'Usuario que puede solicitar alquileres');
+
+INSERT INTO autos
+(marca, modelo, color, usa_gasolina, capacidad,
+disponibilidad, caja_cambios, placa, imagen)
+VALUES
+('TOYOTA', 'Corolla', 'Blanco', TRUE, 5, TRUE,
+'Automatica', 'ABC-123', 'toyota-corolla.jpg'),
+
+('KIA', 'Sportage', 'Negro', TRUE, 5, TRUE,
+'Automatica', 'BCD-234', 'kia-sportage.jpg'),
+
+('HYUNDAI', 'Tucson', 'Gris', TRUE, 5, TRUE,
+'Manual', 'CDE-345', 'hyundai-tucson.jpg'),
+
+('FORD', 'Ranger', 'Rojo', TRUE, 5, TRUE,
+'Manual', 'DEF-456', 'ford-ranger.jpg'),
+
+('VOLVO', 'FH', 'Azul', FALSE, 2, TRUE,
+'Automatica', 'EFG-567', 'volvo-fh.jpg'),
+
+('MERCEDES-BENZ', 'Sprinter', 'Blanco', TRUE, 15, TRUE,
+'Manual', 'FGH-678', 'mercedes-sprinter.jpg');
+
+INSERT INTO usuario
+(nombres, apellido, email, password, fecha_registro, id_rol)
+VALUES
+('Carlos', 'Ramirez', 'carlos@gmail.com',
+'PENDIENTE_HASH', '2026-12-01 10:00:00', 1),
+
+('Maria', 'Lopez', 'maria@gmail.com',
+'PENDIENTE_HASH', '2026-12-01 11:00:00', 2),
+
+('Jose', 'Torres', 'jose@gmail.com',
+'PENDIENTE_HASH', '2026-12-02 09:00:00', 2),
+
+('Ana', 'Gonzales', 'ana@gmail.com',
+'PENDIENTE_HASH', '2026-12-02 12:00:00', 3);
+
+INSERT INTO alquileres
+(auto_id, cliente_nombre, fecha_inicio, fecha_fin)
+VALUES
+(1, 'Pedro Castillo', '2026-12-01 08:00:00',
+'2026-12-03 08:00:00'),
+
+(2, 'Luis Fernandez', '2026-12-02 09:00:00',
+'2026-12-05 09:00:00'),
+
+(3, 'Andrea Morales', '2026-12-03 10:00:00',
+'2026-12-06 10:00:00'),
+
+(4, 'Roberto Sanchez', '2026-12-04 08:00:00',
+'2026-12-07 08:00:00'),
+
+(6, 'Miguel Perez', '2026-12-05 07:00:00',
+'2026-12-08 07:00:00');
+
+SELECT * FROM roles;
+
+SELECT * FROM autos;
+
+SELECT * FROM usuario;
+
+SELECT * FROM alquileres;

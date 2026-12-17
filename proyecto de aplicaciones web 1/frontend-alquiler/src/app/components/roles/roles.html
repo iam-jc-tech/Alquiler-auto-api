@@ -1,0 +1,62 @@
+<section class="card">
+  <h2>{{ editando ? 'Editar Rol' : 'Nuevo Rol' }}</h2>
+
+  @if (mensaje()) {
+    <p class="alerta">{{ mensaje() }}</p>
+  }
+
+  <form [formGroup]="rolForm" (ngSubmit)="guardar()" class="formulario">
+    <label>
+      Nombre del rol
+      <input type="text" placeholder="Ej: SUPERVISOR" formControlName="nombreRol">
+    </label>
+
+    <label>
+      Descripción
+      <input type="text" placeholder="¿Qué puede hacer este rol?" formControlName="descripcion">
+    </label>
+
+    <div class="acciones-form">
+      <button type="submit" class="btn btn-primario" [disabled]="rolForm.invalid">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      @if (editando) {
+        <button type="button" class="btn btn-secundario" (click)="resetForm()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Lista de Roles <span class="contador">{{ roles().length }}</span></h2>
+
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre del rol</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of roles(); track r.idRol) {
+          <tr>
+            <td>{{ r.idRol }}</td>
+            <td><span class="badge badge-azul">{{ r.nombreRol }}</span></td>
+            <td>{{ r.descripcion }}</td>
+            <td>
+              <div class="acciones">
+                <button class="btn btn-editar" (click)="editar(r)">Editar</button>
+                <button class="btn btn-eliminar" (click)="eliminar(r.idRol!)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="vacio">No hay roles registrados</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
