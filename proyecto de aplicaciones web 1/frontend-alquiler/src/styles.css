@@ -1,0 +1,148 @@
+/* ===== Estilos globales (compartidos por todos los componentes) ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* Tarjeta blanca que envuelve formularios y tablas */
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+.card h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contador {
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* ===== Formularios ===== */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+.formulario input,
+.formulario select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #f8fafc;
+  transition: border-color .2s, box-shadow .2s;
+}
+.formulario input:focus,
+.formulario select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+  background: white;
+}
+.formulario input.ng-invalid.ng-touched,
+.formulario select.ng-invalid.ng-touched { border-color: #dc2626; }
+
+.checks { display: flex; gap: 18px; padding-bottom: 10px; }
+.formulario label.check { flex-direction: row; align-items: center; font-weight: 500; }
+.check input { width: 18px; height: 18px; accent-color: #2563eb; }
+
+.acciones-form { display: flex; gap: 10px; }
+
+/* ===== Botones ===== */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primario { background: #2563eb; color: white; }
+.btn-primario:hover:not(:disabled) { background: #1d4ed8; }
+.btn-secundario { background: #e2e8f0; color: #334155; }
+.btn-secundario:hover { background: #cbd5e1; }
+.btn-editar { background: #fef3c7; color: #92400e; padding: 6px 12px; }
+.btn-editar:hover { background: #fde68a; }
+.btn-eliminar { background: #fee2e2; color: #b91c1c; padding: 6px 12px; }
+.btn-eliminar:hover { background: #fecaca; }
+
+/* ===== Tablas ===== */
+.tabla-contenedor { overflow-x: auto; }
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.tabla thead th {
+  background: #1e293b;
+  color: white;
+  text-align: left;
+  padding: 12px;
+  white-space: nowrap;
+}
+.tabla thead th:first-child { border-top-left-radius: 8px; }
+.tabla thead th:last-child { border-top-right-radius: 8px; }
+.tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+.tabla tbody tr:nth-child(even) { background: #f8fafc; }
+.tabla tbody tr:hover { background: #eff6ff; }
+.acciones { display: flex; gap: 6px; white-space: nowrap; }
+.vacio { text-align: center; color: #94a3b8; padding: 24px; }
+.texto-chico { font-size: 12px; color: #64748b; }
+
+/* ===== Etiquetas de colores ===== */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-verde { background: #dcfce7; color: #166534; }
+.badge-rojo { background: #fee2e2; color: #991b1b; }
+.badge-azul { background: #dbeafe; color: #1e40af; }
+.badge-naranja { background: #ffedd5; color: #9a3412; }
+.badge-gris { background: #e2e8f0; color: #475569; }
+
+/* ===== Mensaje de error ===== */
+.alerta {
+  background: #fef2f2;
+  border-left: 4px solid #dc2626;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 0 0 16px;
+}

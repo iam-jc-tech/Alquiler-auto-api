@@ -1,0 +1,26 @@
+<div class="login-fondo">
+  <section class="login-card">
+    <div class="login-logo">🚘</div>
+    <h1>Rent a Car 2026</h1>
+    <p class="login-sub">Inicia sesión para entrar al sistema</p>
+
+    @if (mensaje()) {
+      <p class="alerta">{{ mensaje() }}</p>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="ingresar()" class="login-form">
+      <label>
+        Correo
+        <input type="email" placeholder="correo@gmail.com" formControlName="correo" autocomplete="username">
+      </label>
+      <label>
+        Contraseña
+        <input type="password" placeholder="******" formControlName="contraseña" autocomplete="current-password">
+      </label>
+
+      <button type="submit" class="btn btn-primario" [disabled]="loginForm.invalid || cargando()">
+        {{ cargando() ? 'Ingresando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+  </section>
+</div>

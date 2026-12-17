@@ -1,0 +1,38 @@
+<section class="bienvenida">
+  <h2>Bienvenido al panel de Alquiler de Autos</h2>
+  <p>Datos en tiempo real desde la base de datos <code>alquiler_autos2026</code> mediante las APIs de Spring Boot.</p>
+</section>
+
+@if (error()) {
+  <p class="alerta">No se pudo conectar con la API. Revisa que Spring Boot esté corriendo en http://localhost:8080</p>
+}
+
+<div class="tarjetas">
+  <button class="tarjeta azul" (click)="irA.emit('autos')">
+    <span class="icono">🚗</span>
+    <span class="numero">{{ totalAutos() }}</span>
+    <span class="titulo">Autos</span>
+    <span class="detalle">{{ autosDisponibles() }} disponibles</span>
+  </button>
+
+  <button class="tarjeta naranja" (click)="irA.emit('alquileres')">
+    <span class="icono">📅</span>
+    <span class="numero">{{ totalAlquileres() }}</span>
+    <span class="titulo">Alquileres</span>
+    <span class="detalle">registrados</span>
+  </button>
+
+  <button class="tarjeta verde" (click)="irA.emit('usuarios')">
+    <span class="icono">👤</span>
+    <span class="numero">{{ totalUsuarios() }}</span>
+    <span class="titulo">Usuarios</span>
+    <span class="detalle">en el sistema</span>
+  </button>
+
+  <button class="tarjeta morado" (click)="irA.emit('roles')">
+    <span class="icono">🔑</span>
+    <span class="numero">{{ totalRoles() }}</span>
+    <span class="titulo">Roles</span>
+    <span class="detalle">de acceso</span>
+  </button>
+</div>

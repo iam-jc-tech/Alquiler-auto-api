@@ -1,0 +1,59 @@
+@if (!usuarioActual()) {
+  <!-- Nadie ha iniciado sesión: se muestra solo el login -->
+  <app-login (ingreso)="alIngresar($event)"></app-login>
+} @else {
+  <header class="encabezado">
+    <div class="marca">
+      <span class="logo">🚘</span>
+      <div>
+        <h1>Rent a Car</h1>
+        <small>Sistema de Alquiler de Autos</small>
+      </div>
+    </div>
+
+    <!-- El menú de módulos solo lo ven ADMINISTRADOR y EMPLEADO -->
+    @if (!esCliente()) {
+      <nav class="menu">
+        <button [class.activo]="seccion() === 'inicio'" (click)="cambiarSeccion('inicio')">Inicio</button>
+        <button [class.activo]="seccion() === 'autos'" (click)="cambiarSeccion('autos')">Autos</button>
+        <button [class.activo]="seccion() === 'alquileres'" (click)="cambiarSeccion('alquileres')">Alquileres</button>
+        <button [class.activo]="seccion() === 'usuarios'" (click)="cambiarSeccion('usuarios')">Usuarios</button>
+        <button [class.activo]="seccion() === 'roles'" (click)="cambiarSeccion('roles')">Roles</button>
+      </nav>
+    }
+
+    <div class="sesion">
+      <div class="sesion-datos">
+        <strong>👤 {{ usuarioActual()?.nombre }} {{ usuarioActual()?.apellido }}</strong>
+        <span class="sesion-rol">{{ nombreRol() }}</span>
+      </div>
+      <button class="btn-salir" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    @if (esCliente()) {
+      <!-- Vista del cliente: catálogo de autos para alquilar -->
+      <app-cliente [usuario]="usuarioActual()!"></app-cliente>
+    } @else {
+      <!-- Botón para regresar al inicio desde cualquier módulo -->
+      @if (seccion() !== 'inicio') {
+        <button class="btn-volver" (click)="cambiarSeccion('inicio')">← Volver al inicio</button>
+      }
+
+      @switch (seccion()) {
+        @case ('inicio') { <app-inicio (irA)="cambiarSeccion($event)"></app-inicio> }
+        @case ('autos') { <app-autos></app-autos> }
+        @case ('alquileres') { <app-alquileres></app-alquileres> }
+        @case ('usuarios') { <app-usuarios></app-usuarios> }
+        @case ('roles') { <app-roles></app-roles> }
+      }
+    }
+  </main>
+
+  <footer class="pie">
+    Desarrollo de Aplicaciones Web 1 · Trabajo Final · Angular + Spring Boot + MySQL
+  </footer>
+}
+
+<router-outlet />

@@ -1,0 +1,93 @@
+<section class="card">
+  <h2>{{ editando ? 'Editar Auto' : 'Nuevo Auto' }}</h2>
+
+  @if (mensaje()) {
+    <p class="alerta">{{ mensaje() }}</p>
+  }
+
+  <form [formGroup]="autoForm" (ngSubmit)="guardar()" class="formulario">
+    <label>Marca <input type="text" placeholder="Ej: TOYOTA" formControlName="marca"></label>
+    <label>Modelo <input type="text" placeholder="Ej: Corolla" formControlName="modelo"></label>
+    <label>Color <input type="text" placeholder="Ej: Blanco" formControlName="color"></label>
+    <label>Placa <input type="text" placeholder="Ej: ABC-123" formControlName="placa"></label>
+    <label>Capacidad <input type="number" min="1" formControlName="capacidad"></label>
+    <label>
+      Caja de cambios
+      <select formControlName="cajaCambios">
+        <option value="Automatica">Automática</option>
+        <option value="Manual">Manual</option>
+      </select>
+    </label>
+    <label>Imagen <input type="text" placeholder="Ej: toyota-corolla.jpg" formControlName="imagen"></label>
+
+    <div class="checks">
+      <label class="check"><input type="checkbox" formControlName="usaGasolina"> Usa gasolina</label>
+      <label class="check"><input type="checkbox" formControlName="disponibilidad"> Disponible</label>
+    </div>
+
+    <div class="acciones-form">
+      <button type="submit" class="btn btn-primario" [disabled]="autoForm.invalid">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      @if (editando) {
+        <button type="button" class="btn btn-secundario" (click)="resetForm()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Lista de Autos <span class="contador">{{ autos().length }}</span></h2>
+
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Color</th>
+          <th>Placa</th>
+          <th>Capacidad</th>
+          <th>Caja</th>
+          <th>Combustible</th>
+          <th>Estado</th>
+          <th>Imagen</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of autos(); track a.id) {
+          <tr>
+            <td>{{ a.id }}</td>
+            <td><strong>{{ a.marca }}</strong></td>
+            <td>{{ a.modelo }}</td>
+            <td>{{ a.color }}</td>
+            <td><span class="placa">{{ a.placa }}</span></td>
+            <td>{{ a.capacidad }} personas</td>
+            <td>{{ a.cajaCambios }}</td>
+            <td>
+              <span class="badge" [class.badge-naranja]="a.usaGasolina" [class.badge-gris]="!a.usaGasolina">
+                {{ a.usaGasolina ? 'Gasolina' : 'Otro' }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [class.badge-verde]="a.disponibilidad" [class.badge-rojo]="!a.disponibilidad">
+                {{ a.disponibilidad ? 'Disponible' : 'No disponible' }}
+              </span>
+            </td>
+            <td class="texto-chico">{{ a.imagen }}</td>
+            <td>
+              <div class="acciones">
+                <button class="btn btn-editar" (click)="editar(a)">Editar</button>
+                <button class="btn btn-eliminar" (click)="eliminar(a.id!)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="11" class="vacio">No hay autos registrados</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

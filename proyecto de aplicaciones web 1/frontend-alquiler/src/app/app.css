@@ -1,0 +1,86 @@
+.encabezado {
+  background: #0f172a;
+  color: white;
+  padding: 14px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.marca { display: flex; align-items: center; gap: 12px; }
+.logo { font-size: 36px; }
+.marca h1 { margin: 0; font-size: 22px; }
+.marca small { color: #94a3b8; }
+
+.menu { display: flex; gap: 6px; flex-wrap: wrap; }
+.menu button {
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.menu button:hover { background: #1e293b; color: white; }
+.menu button.activo { background: #2563eb; color: white; font-weight: 600; }
+
+.contenido {
+  max-width: 1250px;
+  margin: 28px auto;
+  padding: 0 20px;
+  min-height: 70vh;
+}
+
+.pie {
+  text-align: center;
+  padding: 18px;
+  color: #64748b;
+  font-size: 13px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ===== Usuario logueado + cerrar sesión ===== */
+.sesion { display: flex; align-items: center; gap: 12px; }
+.sesion-datos { display: flex; flex-direction: column; align-items: flex-end; font-size: 14px; }
+.sesion-rol {
+  font-size: 11px;
+  background: #2563eb;
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+.btn-salir {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-salir:hover { background: #b91c1c; }
+
+/* ===== Botón volver al inicio ===== */
+.btn-volver {
+  background: white;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background .2s, border-color .2s;
+}
+.btn-volver:hover { background: #eff6ff; border-color: #2563eb; color: #2563eb; }
